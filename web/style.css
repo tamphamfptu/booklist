@@ -443,7 +443,7 @@ td { vertical-align: top; }
 @media (max-width: 760px) {
   h1 { font-size: 26pt; }
   .logo { padding: 0 12px; font-size: 18pt; letter-spacing: 2px; }
-  .menu { display: inline-block; margin: 0; padding: 4px 16px; }
+  .menu { margin: 0; padding: 4px 16px; }
   #chantrang { padding-left: 20px; padding-right: 20px; }
 
   /* Đầu trang 320 + carousel 601 + khoảng cách 32 - chừa lại 20 = 933 */
