@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi" class="trangchu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiệm sách nhỏ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hai điểm đến của liên kết "Tủ sách", cùng một vị trí, dùng luân phiên để lần nhấn nào cũng có hiệu ứng trượt -->
+  <span class="diemden" id="tusach"></span>
+  <span class="diemden" id="tusach2"></span>
+
+  <!-- ĐẦU TRANG -->
+  <div id="dautrang" class="cohinh">
+    <a class="logo" href="index.html">Tiệm sách nhỏ</a>
+    <a class="menu" href="index.html">Trang chủ</a>
+    <a class="menu lien1" href="#tusach">Tủ sách</a>
+    <a class="menu lien2" href="#tusach2">Tủ sách</a>
+  </div>
+
+  <!-- BANNER-->
+  <div id="carousel">
+    <!-- Các nút chọn được giấu đi, nhấn label để chọn.
+         Mỗi cuốn có 2 nút (nhóm a và b) dùng luân phiên, để lần nhấn nào carousel cũng chạy lại từ cuốn được chọn -->
+    <input class="chon nhoma so1" type="radio" name="sach" id="a1" tabindex="-1" aria-hidden="true" checked>
+    <input class="chon nhoma so2" type="radio" name="sach" id="a2" tabindex="-1" aria-hidden="true">
+    <input class="chon nhoma so3" type="radio" name="sach" id="a3" tabindex="-1" aria-hidden="true">
+    <input class="chon nhoma so4" type="radio" name="sach" id="a4" tabindex="-1" aria-hidden="true">
+    <input class="chon nhoma so5" type="radio" name="sach" id="a5" tabindex="-1" aria-hidden="true">
+    <input class="chon nhoma so6" type="radio" name="sach" id="a6" tabindex="-1" aria-hidden="true">
+    <input class="chon nhomb so1" type="radio" name="sach" id="b1" tabindex="-1" aria-hidden="true">
+    <input class="chon nhomb so2" type="radio" name="sach" id="b2" tabindex="-1" aria-hidden="true">
+    <input class="chon nhomb so3" type="radio" name="sach" id="b3" tabindex="-1" aria-hidden="true">
+    <input class="chon nhomb so4" type="radio" name="sach" id="b4" tabindex="-1" aria-hidden="true">
+    <input class="chon nhomb so5" type="radio" name="sach" id="b5" tabindex="-1" aria-hidden="true">
+    <input class="chon nhomb so6" type="radio" name="sach" id="b6" tabindex="-1" aria-hidden="true">
+    <div class="slide slide1">
+      <div class="nenslide" style="background-image: url(images/dem-trang.jpg)"></div>
+      <div class="phumau"></div>
+      <div class="trongslide">
+        <div class="chuslide">
+          <p class="tenslide">Đêm trắng</p>
+          <p class="tacgiaslide">Fyodor Dostoyevsky</p>
+          <p>Mối tình lãng mạn, cao thượng và trong sáng giữa những đêm trắng thơ mộng bên bờ sông Neva, thành phố Sankt Peterburg, khi hoàng hôn và bình minh đan xen vào nhau.</p>
+          <a class="nut" href="dem-trang.html">Đọc ngay</a>
+        </div>
+        <img src="images/dem-trang.jpg" alt="Bìa sách Đêm trắng" width="244" height="420">
+      </div>
+    </div>
+    <div class="slide slide2">
+      <div class="nenslide" style="background-image: url(images/ba-tuoc-monte-cristo.jpg)"></div>
+      <div class="phumau"></div>
+      <div class="trongslide">
+        <div class="chuslide">
+          <p class="tenslide">Bá tước Monte Cristo</p>
+          <p class="tacgiaslide">Alexandre Dumas</p>
+          <p>Tiểu thuyết phiêu lưu – báo thù kinh điển, từng làm chao đảo cả châu Âu nhờ cốt truyện đồ sộ, lớp lang chặt chẽ. Hơn một thế kỷ trôi qua, sách vẫn là tượng đài của dòng văn học cổ điển giàu kịch tính và đậm tính nhân văn.</p>
+          <a class="nut" href="ba-tuoc-monte-cristo.html">Đọc ngay</a>
+        </div>
+        <img src="images/ba-tuoc-monte-cristo.jpg" alt="Bìa sách Bá tước Monte Cristo" width="282" height="420">
+      </div>
+    </div>
+    <div class="slide slide3">
+      <div class="nenslide" style="background-image: url(images/sherlock-holmes.jpg)"></div>
+      <div class="phumau"></div>
+      <div class="trongslide">
+        <div class="chuslide">
+          <p class="tenslide">Sherlock Holmes: Một vụ mất tích kỳ lạ</p>
+          <p class="tacgiaslide">Arthur Conan Doyle</p>
+          <p>Truyện ngắn trinh thám lấy bối cảnh London cuối thế kỷ 19, quanh căn hộ 221B phố Baker. Điềm tĩnh, gọn gàng, tập trung vào óc quan sát và tư duy loại trừ. Rất hợp với người lần đầu làm quen Sherlock Holmes.</p>
+          <a class="nut" href="sherlock-holmes.html">Đọc ngay</a>
+        </div>
+        <img src="images/sherlock-holmes.jpg" alt="Bìa sách Sherlock Holmes: Một vụ mất tích kỳ lạ" width="294" height="420">
+      </div>
+    </div>
+    <div class="slide slide4">
+      <div class="nenslide" style="background-image: url(images/tap-hoa-namiya.jpg)"></div>
+      <div class="phumau"></div>
+      <div class="trongslide">
+        <div class="chuslide">
+          <p class="tenslide">Điều kỳ diệu của tiệm tạp hóa Namiya</p>
+          <p class="tacgiaslide">Higashino Keigo</p>
+          <p>Một tiệm tạp hóa cũ kỹ giữa thị trấn nhỏ mở ra thế giới nhiệm màu, nơi quá khứ và hiện tại giao nhau qua những lá thư. Sự tử tế, dù giản dị đến đâu, vẫn có thể tạo nên những thay đổi lớn lao.</p>
+          <a class="nut" href="tap-hoa-namiya.html">Đọc ngay</a>
+        </div>
+        <img src="images/tap-hoa-namiya.jpg" alt="Bìa sách Điều kỳ diệu của tiệm tạp hóa Namiya" width="286" height="420">
+      </div>
+    </div>
+    <div class="slide slide5">
+      <div class="nenslide" style="background-image: url(images/su-im-lang-cua-bay-cuu.jpg)"></div>
+      <div class="phumau"></div>
+      <div class="trongslide">
+        <div class="chuslide">
+          <p class="tenslide">Sự im lặng của bầy cừu</p>
+          <p class="tacgiaslide">Thomas Harris</p>
+          <p>Bề ngoài là cuộc truy tìm một kẻ giết người hàng loạt. Sâu hơn, đó là hành trình một cô gái trẻ đối diện với ký ức đau đớn để tìm sự bình yên. Bài viết có tiết lộ toàn bộ cốt truyện.</p>
+          <a class="nut" href="su-im-lang-cua-bay-cuu.html">Đọc ngay</a>
+        </div>
+        <img src="images/su-im-lang-cua-bay-cuu.jpg" alt="Bìa sách Sự im lặng của bầy cừu" width="262" height="420">
+      </div>
+    </div>
+    <div class="slide slide6">
+      <div class="nenslide" style="background-image: url(images/bach-da-hanh.jpg)"></div>
+      <div class="phumau"></div>
+      <div class="trongslide">
+        <div class="chuslide">
+          <p class="tenslide">Bạch Dạ Hành</p>
+          <p class="tacgiaslide">Higashino Keigo</p>
+          <p>Một thế giới u tối, nơi bí mật, tội lỗi và nỗi đau âm thầm đan xen suốt nhiều năm. Sự thật được hé lộ qua từng mảnh ghép rời rạc, để lại dấu ấn khó phai trong dòng trinh thám Nhật Bản.</p>
+          <a class="nut" href="bach-da-hanh.html">Đọc ngay</a>
+        </div>
+        <img src="images/bach-da-hanh.jpg" alt="Bìa sách Bạch Dạ Hành" width="256" height="420">
+      </div>
+    </div>
+    <!-- Mũi tên: mỗi slide có một cặp riêng -->
+    <div class="capnut capnut1"><label class="muiten truoc dena" for="a6">&#8249;</label><label class="muiten sau dena" for="a2">&#8250;</label><label class="muiten truoc denb" for="b6">&#8249;</label><label class="muiten sau denb" for="b2">&#8250;</label></div>
+    <div class="capnut capnut2"><label class="muiten truoc dena" for="a1">&#8249;</label><label class="muiten sau dena" for="a3">&#8250;</label><label class="muiten truoc denb" for="b1">&#8249;</label><label class="muiten sau denb" for="b3">&#8250;</label></div>
+    <div class="capnut capnut3"><label class="muiten truoc dena" for="a2">&#8249;</label><label class="muiten sau dena" for="a4">&#8250;</label><label class="muiten truoc denb" for="b2">&#8249;</label><label class="muiten sau denb" for="b4">&#8250;</label></div>
+    <div class="capnut capnut4"><label class="muiten truoc dena" for="a3">&#8249;</label><label class="muiten sau dena" for="a5">&#8250;</label><label class="muiten truoc denb" for="b3">&#8249;</label><label class="muiten sau denb" for="b5">&#8250;</label></div>
+    <div class="capnut capnut5"><label class="muiten truoc dena" for="a4">&#8249;</label><label class="muiten sau dena" for="a6">&#8250;</label><label class="muiten truoc denb" for="b4">&#8249;</label><label class="muiten sau denb" for="b6">&#8250;</label></div>
+    <div class="capnut capnut6"><label class="muiten truoc dena" for="a5">&#8249;</label><label class="muiten sau dena" for="a1">&#8250;</label><label class="muiten truoc denb" for="b5">&#8249;</label><label class="muiten sau denb" for="b1">&#8250;</label></div>
+    <!-- Nút tròn chọn slide -->
+    <div class="hangcham">
+      <span class="cham cham1" title="Đêm trắng"><label class="dena" for="a1"></label><label class="denb" for="b1"></label></span>
+      <span class="cham cham2" title="Bá tước Monte Cristo"><label class="dena" for="a2"></label><label class="denb" for="b2"></label></span>
+      <span class="cham cham3" title="Sherlock Holmes: Một vụ mất tích kỳ lạ"><label class="dena" for="a3"></label><label class="denb" for="b3"></label></span>
+      <span class="cham cham4" title="Điều kỳ diệu của tiệm tạp hóa Namiya"><label class="dena" for="a4"></label><label class="denb" for="b4"></label></span>
+      <span class="cham cham5" title="Sự im lặng của bầy cừu"><label class="dena" for="a5"></label><label class="denb" for="b5"></label></span>
+      <span class="cham cham6" title="Bạch Dạ Hành"><label class="dena" for="a6"></label><label class="denb" for="b6"></label></span>
+    </div>
+  </div>
+
+  <div id="noidung">
+    <h1>Hôm nay đọc gì?</h1>
+    <p class="chomaytinh">Rê chuột vào bìa sách để xem lời mở đầu, nhấn vào bìa để đọc nội dung.</p>
+    <p class="chodienthoai">Nhấn vào bìa sách để đọc nội dung.</p>
+
+    <!-- KỆ SÁCH: mỗi trang 12 cuốn (2 hàng x 6), mũi tên để trượt qua lại -->
+    <div class="ke">
+      <!-- Hai nút chọn ẩn, nhấn mũi tên (label) để chọn trang -->
+      <input class="trang1" type="radio" name="ke" id="ke1" aria-label="Kệ sách, trang 1" checked>
+      <input class="trang2" type="radio" name="ke" id="ke2" aria-label="Kệ sách, trang 2">
+      <label class="qualai" for="ke1" title="Trang trước">&#8249;</label>
+      <label class="quatiep" for="ke2" title="Trang sau">&#8250;</label>
+      <div class="khungke">
+        <div class="haitrang">
+
+        <!-- TRANG 1: 6 cuốn. Quá 12 cuốn thì thêm một bảng "kesach" nữa ở dưới, hai mũi tên sẽ tự hiện -->
+        <table class="kesach">
+          <tr>
+            <td>
+              <a class="the" href="dem-trang.html">
+                <img class="bia" src="images/dem-trang.jpg" alt="Bìa sách Đêm trắng" width="244" height="420">
+                <span class="tomtat"><strong>Lời mở đầu</strong><br>Mối tình lãng mạn, cao thượng và trong sáng giữa những đêm trắng thơ mộng bên bờ sông Neva, thành phố Sankt Peterburg, khi hoàng hôn và bình minh đan xen vào nhau.<br><em>Nhấn để đọc</em></span>
+              </a>
+              <p class="tensach"><a href="dem-trang.html">Đêm trắng</a></p>
+              <p class="tacgia">Fyodor Dostoyevsky</p>
+            </td>
+            <td>
+              <a class="the" href="ba-tuoc-monte-cristo.html">
+                <img class="bia" src="images/ba-tuoc-monte-cristo.jpg" alt="Bìa sách Bá tước Monte Cristo" width="282" height="420">
+                <span class="tomtat"><strong>Lời mở đầu</strong><br>Tiểu thuyết phiêu lưu – báo thù kinh điển, từng làm chao đảo cả châu Âu nhờ cốt truyện đồ sộ, lớp lang chặt chẽ. Hơn một thế kỷ trôi qua, sách vẫn là tượng đài của dòng văn học cổ điển giàu kịch tính và đậm tính nhân văn.<br><em>Nhấn để đọc</em></span>
+              </a>
+              <p class="tensach"><a href="ba-tuoc-monte-cristo.html">Bá tước Monte Cristo</a></p>
+              <p class="tacgia">Alexandre Dumas</p>
+            </td>
+            <td>
+              <a class="the" href="sherlock-holmes.html">
+                <img class="bia" src="images/sherlock-holmes.jpg" alt="Bìa sách Sherlock Holmes: Một vụ mất tích kỳ lạ" width="294" height="420">
+                <span class="tomtat"><strong>Lời mở đầu</strong><br>Truyện ngắn trinh thám lấy bối cảnh London cuối thế kỷ 19, quanh căn hộ 221B phố Baker. Điềm tĩnh, gọn gàng, tập trung vào óc quan sát và tư duy loại trừ. Rất hợp với người lần đầu làm quen Sherlock Holmes.<br><em>Nhấn để đọc</em></span>
+              </a>
+              <p class="tensach"><a href="sherlock-holmes.html">Sherlock Holmes: Một vụ mất tích kỳ lạ</a></p>
+              <p class="tacgia">Arthur Conan Doyle</p>
+            </td>
+            <td>
+              <a class="the" href="tap-hoa-namiya.html">
+                <img class="bia" src="images/tap-hoa-namiya.jpg" alt="Bìa sách Điều kỳ diệu của tiệm tạp hóa Namiya" width="286" height="420">
+                <span class="tomtat"><strong>Lời mở đầu</strong><br>Một tiệm tạp hóa cũ kỹ giữa thị trấn nhỏ mở ra thế giới nhiệm màu, nơi quá khứ và hiện tại giao nhau qua những lá thư. Sự tử tế, dù giản dị đến đâu, vẫn có thể tạo nên những thay đổi lớn lao.<br><em>Nhấn để đọc</em></span>
+              </a>
+              <p class="tensach"><a href="tap-hoa-namiya.html">Điều kỳ diệu của tiệm tạp hóa Namiya</a></p>
+              <p class="tacgia">Higashino Keigo</p>
+            </td>
+            <td>
+              <a class="the" href="su-im-lang-cua-bay-cuu.html">
+                <img class="bia" src="images/su-im-lang-cua-bay-cuu.jpg" alt="Bìa sách Sự im lặng của bầy cừu" width="262" height="420">
+                <span class="tomtat"><strong>Lời mở đầu</strong><br>Bề ngoài là cuộc truy tìm một kẻ giết người hàng loạt. Sâu hơn, đó là hành trình một cô gái trẻ đối diện với ký ức đau đớn để tìm sự bình yên. Bài viết có tiết lộ toàn bộ cốt truyện.<br><em>Nhấn để đọc</em></span>
+              </a>
+              <p class="tensach"><a href="su-im-lang-cua-bay-cuu.html">Sự im lặng của bầy cừu</a></p>
+              <p class="tacgia">Thomas Harris</p>
+            </td>
+            <td>
+              <a class="the" href="bach-da-hanh.html">
+                <img class="bia" src="images/bach-da-hanh.jpg" alt="Bìa sách Bạch Dạ Hành" width="256" height="420">
+                <span class="tomtat"><strong>Lời mở đầu</strong><br>Một thế giới u tối, nơi bí mật, tội lỗi và nỗi đau âm thầm đan xen suốt nhiều năm. Sự thật được hé lộ qua từng mảnh ghép rời rạc, để lại dấu ấn khó phai trong dòng trinh thám Nhật Bản.<br><em>Nhấn để đọc</em></span>
+              </a>
+              <p class="tensach"><a href="bach-da-hanh.html">Bạch Dạ Hành</a></p>
+              <p class="tacgia">Higashino Keigo</p>
+            </td>
+          </tr>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER QUẢNG CÁO: đổi href để dẫn tới trang khác -->
+    <a class="quangcao" href="https://nhanam.vn" target="_blank" rel="noopener">
+      <span class="chuqc">
+        <span class="nhanqc">Quảng cáo thử</span>
+        <span class="tieudeqc">Muốn cầm sách giấy trên tay?</span>
+        <span class="nut">Xem sách ở Nhã Nam</span>
+      </span>
+      <img class="noi1" src="images/su-im-lang-cua-bay-cuu.jpg" alt="Bìa sách Sự im lặng của bầy cừu">
+      <img class="noi2" src="images/tap-hoa-namiya.jpg" alt="Bìa sách Điều kỳ diệu của tiệm tạp hóa Namiya">
+      <img class="noi3" src="images/bach-da-hanh.jpg" alt="Bìa sách Bạch Dạ Hành">
+    </a>
+  </div>
+
+
+  <!-- CHÂN TRANG -->
+  <div id="chantrang">
+    <p>Tiệm sách nhỏ – Bài thực hành HTML và CSS, Tin học ứng dụng 12</p>
+  </div>
+
+</body>
+</html>

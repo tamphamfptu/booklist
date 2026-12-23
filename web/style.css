@@ -1,0 +1,499 @@
+/* Theme: dịu dàng - nâu da, kem, nâu đất, viền mảnh */
+
+/* ===== CHUNG CHO MỌI TRANG ===== */
+html { scroll-behavior: smooth; }        /* nhấn liên kết có dấu # thì trang cuộn mượt */
+[id] { scroll-margin-top: 28px; }       /* chừa khoảng trống phía trên khi cuộn tới */
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 13pt;
+  line-height: 1.6;
+  color: #4a3328;
+  background-color: #f3e3d6;
+  margin: 0;
+}
+h1 { font-size: 34pt; font-weight: normal; line-height: 1.2; margin: 0 0 16px 0; }
+h2 { font-size: 20pt; font-weight: normal; line-height: 1.3; color: #82492f; margin: 56px 0 16px 0; }
+h3 { font-size: 14pt; font-weight: normal; color: #82492f; margin: 28px 0 8px 0; }
+p  { margin: 0 0 14px 0; }
+li { margin-bottom: 8px; }
+a  { color: #82492f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+td { vertical-align: top; }
+
+/* ===== ĐẦU TRANG VÀ CHÂN TRANG ===== */
+#dautrang {
+  padding: 30px 0 22px 0;
+  text-align: center;
+  background-color: #ead2c0;
+  border-bottom: 1px solid #cfab95;
+}
+.logo { display: block; font-size: 24pt; letter-spacing: 6px; margin-bottom: 8px; }
+.logo:hover { text-decoration: none; }
+.menu { color: #6f5244; margin: 0 20px; }
+.menu:hover { color: #82492f; text-decoration: none; }
+#chantrang {
+  margin-top: 60px;
+  padding: 28px 0 16px 0;
+  text-align: center;
+  color: #6f5244;
+  background-color: #ead2c0;
+  border-top: 1px solid #cfab95;
+}
+
+/* Ảnh động GIF làm nền cho phần tiêu đề, dùng ở mọi trang */
+.cohinh { position: relative; box-sizing: border-box; height: 440px; }
+#dautrang.cohinh { background-color: #fbf2ea; }
+.cohinh a { position: relative; z-index: 1; }
+.cohinh::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-image: url(images/banner-doc-sach.gif);
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 1100px auto;
+  /* phần trắng của ảnh hòa vào màu nền */
+  mix-blend-mode: multiply;
+  filter: brightness(1.03);
+}
+
+/* ===== TRANG CHỦ: TRƯỢT ÊM XUỐNG TỦ SÁCH =====
+   Trình duyệt nhảy thẳng tới tủ sách (cách đầu trang một khoảng --cach), cùng lúc đó cả trang được đẩy
+   xuống đúng khoảng đó rồi trả về từ từ, nên mắt thấy trang trượt êm. Đổi 1.1s để nhanh hay chậm. */
+.trangchu { scroll-behavior: auto; --cach: 917px; }
+.diemden { position: absolute; top: var(--cach); scroll-margin-top: 0; }
+#tusach:target ~ div { animation: truotxuong 1.1s cubic-bezier(0.6, 0, 0.2, 1); }
+#tusach2:target ~ div { animation: truotxuong2 1.1s cubic-bezier(0.6, 0, 0.2, 1); }
+@keyframes truotxuong  { from { transform: translateY(var(--cach)); } to { transform: translateY(0); } }
+@keyframes truotxuong2 { from { transform: translateY(var(--cach)); } to { transform: translateY(0); } }
+.lien2, #tusach:target ~ div .lien1 { display: none; }
+#tusach:target ~ div .lien2 { display: inline; }
+
+/* ===== TRANG CHỦ: CAROUSEL ===== */
+#carousel { position: relative; height: 460px; overflow: hidden; background-color: #ead2c0; border-bottom: 1px solid #cfab95; }
+.chon { position: absolute; opacity: 0; }
+
+/* Mỗi slide đi từ phải vào, đứng lại, rồi trượt sang trái nhường chỗ slide sau.
+   Một vòng 30 giây chia cho 6 slide: mỗi slide 5 giây, trong đó trượt 1,2 giây. */
+.slide {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden;
+  transform: translateX(100%);
+  visibility: hidden;
+  animation: truotslide 30s ease-in-out infinite;
+}
+@keyframes truotslide {
+  0%     { transform: translateX(100%); visibility: visible; }
+  4%   { transform: translateX(0); visibility: visible; }
+  16.667%  { transform: translateX(0); visibility: visible; }
+  20.667%    { transform: translateX(-100%); visibility: visible; }
+  20.68% { transform: translateX(-100%); visibility: hidden; }
+  100%   { transform: translateX(-100%); visibility: hidden; }
+}
+@keyframes truotslide2 {
+  0%     { transform: translateX(100%); visibility: visible; }
+  4%   { transform: translateX(0); visibility: visible; }
+  16.667%  { transform: translateX(0); visibility: visible; }
+  20.667%    { transform: translateX(-100%); visibility: visible; }
+  20.68% { transform: translateX(-100%); visibility: hidden; }
+  100%   { transform: translateX(-100%); visibility: hidden; }
+}
+@keyframes chuyencham {
+  0%    { width: 12px; background-color: transparent; }
+  4%  { width: 30px; background-color: #82492f; }
+  16.667% { width: 30px; background-color: #82492f; }
+  20.667%   { width: 12px; background-color: transparent; }
+  100%  { width: 12px; background-color: transparent; }
+}
+@keyframes chuyencham2 {
+  0%    { width: 12px; background-color: transparent; }
+  4%  { width: 30px; background-color: #82492f; }
+  16.667% { width: 30px; background-color: #82492f; }
+  20.667%   { width: 12px; background-color: transparent; }
+  100%  { width: 12px; background-color: transparent; }
+}
+@keyframes doicapnut {
+  0%     { visibility: visible; }
+  16.667%  { visibility: visible; }
+  16.68% { visibility: hidden; }
+  100%   { visibility: hidden; }
+}
+@keyframes doicapnut2 {
+  0%     { visibility: visible; }
+  16.667%  { visibility: visible; }
+  16.68% { visibility: hidden; }
+  100%   { visibility: hidden; }
+}
+.capnut { visibility: hidden; animation: doicapnut 30s infinite; }
+
+@keyframes hienra  { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes hienra2 { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Khi người xem tự chọn: đổi sang bộ chuyển động còn lại (nội dung giống hệt) để
+   carousel chạy lại từ đầu, bắt đầu ở cuốn được chọn (--dau), rồi tự chạy tiếp */
+.so1:checked ~ * { --dau: 1; }
+.so2:checked ~ * { --dau: 2; }
+.so3:checked ~ * { --dau: 3; }
+.so4:checked ~ * { --dau: 4; }
+.so5:checked ~ * { --dau: 5; }
+.so6:checked ~ * { --dau: 6; }
+.nhomb:checked ~ .slide { animation-name: truotslide2; }
+.nhomb:checked ~ .capnut { animation-name: doicapnut2; }
+.nhomb:checked ~ .hangcham .cham { animation-name: chuyencham2; }
+.nhomb:checked ~ .slide .nenslide, .nhomb:checked ~ .slide .trongslide { animation-name: hienra2; }
+.nenslide, .trongslide { animation: hienra 0.9s ease; }
+
+/* Đang dùng nhóm a thì chỉ hiện các label dẫn tới nhóm b, và ngược lại */
+.nhoma:checked ~ .capnut .dena, .nhoma:checked ~ .hangcham .dena,
+.nhomb:checked ~ .capnut .denb, .nhomb:checked ~ .hangcham .denb { display: none; }
+
+/* Nền: chính bìa sách được phóng to, làm mờ và phủ màu da */
+.nenslide { position: absolute; top: -40px; right: -40px; bottom: -40px; left: -40px; background-size: cover; background-position: center; filter: blur(22px); }
+.phumau { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-color: rgba(240, 220, 205, 0.82); }
+
+.trongslide { position: relative; display: flex; align-items: center; justify-content: space-between; width: 76%; max-width: 1200px; height: 440px; margin: 0 auto; }
+.chuslide { width: 560px; }
+.chuslide p { margin: 0 0 16px 0; }
+.chuslide .tenslide { font-size: 30pt; line-height: 1.2; margin-bottom: 6px; }
+.chuslide .tacgiaslide { font-style: italic; color: #82492f; }
+.chuslide .nut { margin-top: 6px; }
+.trongslide img { width: auto; height: 370px; border-radius: 8px; box-shadow: 0 16px 34px rgba(92, 58, 40, 0.3); }
+
+.muiten {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 56px;
+  margin-top: -28px;
+  font-size: 32pt;
+  line-height: 46px;
+  text-align: center;
+  color: #82492f;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+.truoc:hover { transform: translateX(-4px); }
+.sau:hover { transform: translateX(4px); }
+.truoc { left: 32px; }
+.sau { right: 32px; }
+.hangcham {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 12px;
+  white-space: nowrap;
+  background-color: rgba(251, 242, 234, 0.85);
+  border-radius: 16px;
+}
+.cham {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  vertical-align: middle;
+  border: 1px solid #82492f;
+  border-radius: 6px;
+  cursor: pointer;
+  animation: chuyencham 30s ease-in-out infinite;
+}
+.cham label { display: block; height: 100%; cursor: pointer; }
+
+/* Mỗi slide bắt đầu sau slide trước 5 giây, tính từ cuốn đang được chọn (--dau) */
+.slide, .capnut, .cham { animation-delay: calc((var(--so) - var(--dau)) * 5s - 1.2s); }
+.slide1, .capnut1, .cham1 { --so: 1; }
+.slide2, .capnut2, .cham2 { --so: 2; }
+.slide3, .capnut3, .cham3 { --so: 3; }
+.slide4, .capnut4, .cham4 { --so: 4; }
+.slide5, .capnut5, .cham5 { --so: 5; }
+.slide6, .capnut6, .cham6 { --so: 6; }
+
+/* ===== TRANG CHỦ: KỆ SÁCH ===== */
+#noidung { min-height: 100vh; width: 92%; min-width: 1100px; max-width: 1640px; margin: 44px auto; }
+#noidung h1, #noidung p { text-align: center; }
+
+.chodienthoai { display: none; }
+
+/* Khung kệ chỉ cho thấy 1 trang, trang còn lại bị che */
+.ke { position: relative; margin-top: 14px; }
+.khungke { overflow: hidden; padding: 14px 0 0 0; }
+.haitrang { display: flex; align-items: flex-start; transition: transform 0.7s ease-in-out; }
+
+/* Mỗi trang 2 hàng x 6 cuốn, các cột bằng nhau */
+.kesach { flex: 0 0 100%; width: 100%; table-layout: fixed; border-collapse: collapse; transition: visibility 0.7s; }
+.kesach td { padding: 0 12px 34px 12px; }
+.kesach p { margin: 12px 0 0 0; }
+
+/* Chọn trang 2 thì cả dãy trượt sang trái đúng 1 trang */
+.trang2:checked ~ .khungke .haitrang { transform: translateX(-100%); }
+.trang1:checked ~ .khungke .kesach:nth-child(2), .trang2:checked ~ .khungke .kesach:nth-child(1) { visibility: hidden; }
+
+/* Hai mũi tên nhỏ ở hai bên kệ */
+.ke input { position: absolute; top: 45%; left: 50%; margin: 0; opacity: 0; }
+.qualai, .quatiep {
+  position: absolute;
+  top: 45%;
+  width: 34px;
+  height: 56px;
+  margin-top: -28px;
+  font-size: 32pt;
+  line-height: 46px;
+  text-align: center;
+  color: #82492f;
+  cursor: pointer;
+  transition: transform 0.4s ease, opacity 0.6s ease;
+}
+.qualai { left: -32px; }
+.quatiep { right: -32px; }
+.qualai:hover { transform: translateX(-4px); }
+.quatiep:hover { transform: translateX(4px); }
+.ke input:focus-visible ~ .khungke { outline: 1px solid #82492f; }
+
+/* Hết trang ở phía đó thì mũi tên mờ đi; chỉ có 1 trang thì ẩn cả hai */
+.trang1:checked ~ .qualai, .trang2:checked ~ .quatiep { opacity: 0.25; pointer-events: none; }
+.ke:not(:has(.kesach:nth-child(2))) .qualai, .ke:not(:has(.kesach:nth-child(2))) .quatiep,
+.ke:not(:has(.kesach:nth-child(2))) input { display: none; }
+
+/* Thẻ sách: mọi bìa cùng cỡ, tự to nhỏ theo cột */
+.the { display: block; position: relative; }
+.the img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 266 / 390;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(92, 58, 40, 0.3);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* Khi rê chuột: bìa nhấc nhẹ lên, tóm tắt hiện dần và phủ kín bìa */
+.the:hover { text-decoration: none; z-index: 1; }
+.the:hover img { transform: translateY(-8px); box-shadow: 0 18px 32px rgba(92, 58, 40, 0.4); }
+.the:hover .tomtat, .the:focus-visible .tomtat { opacity: 1; visibility: visible; transform: translateY(-8px); }
+
+.tomtat, .tomtatmau {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 12px;
+  font-size: 12pt;
+  line-height: 1.3;
+  border: 1px solid #82492f;
+  border-radius: 12px;
+  color: #4a3328;
+  background-color: #fbf2ea;
+}
+.tomtat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+}
+.tomtat strong, .tomtatmau strong { font-size: 15pt; font-weight: normal; color: #82492f; }
+.tomtat em, .tomtatmau em { color: #82492f; }
+
+.tensach { font-size: 14pt; line-height: 1.3; }
+.tensach a { color: #4a3328; transition: color 0.4s ease; }
+.kesach td:hover .tensach a { color: #82492f; text-decoration: none; }
+.kesach .tacgia { font-style: italic; color: #6f5244; margin-top: 2px; }
+
+/* ===== BANNER QUẢNG CÁO ===== */
+.quangcao {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 230px;
+  margin: 44px 0;
+  padding: 0 40px;
+  overflow: hidden;
+  border-radius: 16px;
+  color: #fdf6f0;
+  background-color: #82492f;
+}
+.quangcao:hover { text-decoration: none; }
+.chuqc { flex: 1; }
+.nhanqc, .tieudeqc { display: block; }
+.nhanqc { color: #ead2c0; font-style: italic; }
+.tieudeqc { font-size: 24pt; line-height: 1.25; margin: 4px 0 16px 0; }
+.quangcao .nut { margin: 0; color: #82492f; background-color: #fbf2ea; }
+.quangcao:hover .nut { background-color: #ead2c0; }
+
+/* Ba bìa sách nhấp nhô lần lượt */
+.quangcao img { height: 160px; margin-left: 14px; border-radius: 6px; box-shadow: 0 8px 16px rgba(50, 25, 12, 0.4); animation: nhapnho 3s ease-in-out infinite; }
+.quangcao .noi2 { animation-delay: -1s; }
+.quangcao .noi3 { animation-delay: -2s; }
+@keyframes nhapnho {
+  0%   { transform: translateY(9px); }
+  50%  { transform: translateY(-9px); }
+  100% { transform: translateY(9px); }
+}
+
+#noidung .quangcao { margin: 56px 12px; padding: 0 64px; }
+#noidung .quangcao img { margin-left: 26px; }
+
+/* ===== TRANG ĐỌC SÁCH: 3 cột, bìa | nội dung | mục lục ===== */
+#trangdoc { width: 92%; max-width: 1640px; margin: 44px auto; border-collapse: collapse; }
+#trangdoc h3 { margin: 0 0 10px 0; font-size: 16pt; }
+.cottrai { width: 22%; padding: 0; }
+.cotgiua { padding: 0 32px; }
+.cotphai { width: 20%; padding: 0; }
+.khung { box-sizing: border-box; padding: 24px; border-radius: 16px; background-color: #fbf2ea; }
+.dungyen { position: sticky; top: 28px; }        /* cuộn trang thì khối này đứng yên */
+
+.cottrai img { display: block; width: 100%; height: auto; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 12px 26px rgba(92, 58, 40, 0.3); }
+.cottrai p { margin-bottom: 4px; }
+.nhan { color: #6f5244; }
+
+.baiviet { padding: 36px 44px 28px 44px; }
+.baiviet h1 { margin-bottom: 0; }
+.phan { margin-top: 26px; padding-top: 26px; border-top: 1px solid #ead2c0; scroll-margin-top: 0; }
+.phan h2 { margin-top: 0; }
+.cotgiua > h2 { margin-top: 44px; }
+.chuyentrang { margin-top: 45px; }
+
+/* Mục lục: phần đang đọc được tô đậm (trình duyệt cũ thì chỉ không tô, vẫn nhấn được) */
+.mucluc ul { margin: 0; padding: 0; list-style-type: none; scroll-target-group: auto; }
+.mucluc li { margin-bottom: 4px; }
+.mucluc a { display: block; padding: 7px 16px; border-radius: 20px; color: #4a3328; transition: background-color 0.4s ease, color 0.4s ease; }
+.mucluc a:hover { background-color: #ead2c0; text-decoration: none; }
+.mucluc a:target-current { color: #fdf6f0; background-color: #82492f; }
+
+/* Nhấn mục lục: phần được chọn hiện lên nhẹ nhàng */
+.phan:target > *, #danhgia:target ~ * { animation: hienphan 0.9s ease-out; }
+@keyframes hienphan { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Thẻ cuốn tiếp theo */
+.doctiep { display: flex; align-items: center; gap: 16px; margin-top: 20px; line-height: 1.35; color: #4a3328; transition: background-color 0.4s ease; }
+.doctiep:hover { background-color: #ead2c0; text-decoration: none; }
+.doctiep img { width: 84px; border-radius: 6px; box-shadow: 0 6px 14px rgba(92, 58, 40, 0.3); }
+
+/* Nút: nền nâu đất; nút phụ chỉ có viền */
+.nut {
+  display: inline-block;
+  color: #fdf6f0;
+  background-color: #82492f;
+  border: 1px solid #82492f;
+  padding: 7px 24px;
+  margin: 0 10px 10px 0;
+  border-radius: 22px;
+  cursor: pointer;
+}
+.nut:hover { background-color: #9c5f43; text-decoration: none; }
+.chuyentrang .nut { color: #82492f; background-color: transparent; }
+.chuyentrang .nut:hover { color: #fdf6f0; background-color: #82492f; }
+
+/* ===== ĐÁNH GIÁ VÀ NHẬN XÉT ===== */
+.sao { color: #82492f; letter-spacing: 2px; }
+.tieudedanhgia { color: #6f5244; font-style: italic; }
+.khungdanhgia { width: 100%; background-color: #fbf2ea; border-collapse: separate; border-spacing: 0; border-radius: 16px; }
+.khungdanhgia .cotdiem { width: 130px; padding: 35px 0 0 36px; }
+.diem { font-size: 48pt; line-height: 1.2; color: #82492f; }
+.bangsao { width: 92%; margin: 24px 0 16px 0; }
+.bangsao .sao { width: 130px; padding-right: 20px; text-align: right; }
+.thanh { height: 6px; margin-top: 13px; background-color: #cfab95; border-radius: 3px; }
+.day { height: 6px; background-color: #82492f; border-radius: 3px; }
+.nhanxet { margin-top: 20px; padding: 22px 36px 8px 36px; border: 1px solid #cfab95; border-radius: 16px; }
+.nhanxet strong { font-size: 16pt; font-weight: normal; }
+
+/* ===== MÀN HÌNH CẢM ỨNG: không rê chuột được nên tắt lời mở đầu, nhấn bìa là mở sách ===== */
+@media (hover: none) {
+  .the .tomtat { display: none; }
+  .the:hover img { transform: none; }
+  .chomaytinh { display: none; }
+  .chodienthoai { display: block; }
+}
+
+/* ===== MÁY TÍNH NHỎ: rộng tối đa 1400px ===== */
+@media (max-width: 1400px) {
+  /* Banner trong trang đọc: chữ ở trên, 3 bìa ở dưới */
+  .cotgiua .quangcao { flex-wrap: wrap; justify-content: center; gap: 14px; height: auto; padding: 26px 16px 34px 16px; text-align: center; }
+  .cotgiua .chuqc { flex: 0 0 100%; margin-bottom: 14px; }
+  .cotgiua .quangcao img { height: 130px; margin: 0; }
+}
+
+/* ===== MÁY TÍNH BẢNG: rộng tối đa 1180px ===== */
+@media (max-width: 1180px) {
+  /* Trang chủ: kệ sách 3 cột */
+  #noidung { min-width: 0; }
+  .kesach, .kesach tbody { display: block; }
+  .kesach tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .trongslide { gap: 32px; }
+  .chuslide { flex: 1; width: auto; }
+  .chuslide .tenslide { font-size: 24pt; }
+  .chuslide p:not(.tenslide):not(.tacgiaslide) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; line-height: 1.45; }
+  #noidung .quangcao { padding: 0 40px; }
+
+  /* Trang đọc: 2 cột, mục lục nằm dưới bìa */
+  #trangdoc, #trangdoc > tbody { display: block; }
+  #trangdoc > tbody > tr { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto 1fr; gap: 20px 28px; }
+  .cottrai, .cotgiua, .cotphai { width: auto; min-width: 0; padding: 0; }
+  .cottrai .dungyen { position: static; }
+  .cotgiua { grid-column: 2; grid-row: 1 / 3; }
+  .baiviet { padding: 28px 30px 20px 30px; }
+}
+
+/* ===== ĐIỆN THOẠI: rộng tối đa 760px ===== */
+@media (max-width: 760px) {
+  h1 { font-size: 26pt; }
+  .logo { padding: 0 12px; font-size: 18pt; letter-spacing: 2px; }
+  .menu { display: inline-block; margin: 0; padding: 4px 16px; }
+  #chantrang { padding-left: 20px; padding-right: 20px; }
+
+  /* Đầu trang 320 + carousel 601 + khoảng cách 32 - chừa lại 20 = 933 */
+  .trangchu { --cach: 933px; }
+  .cohinh { height: 320px; padding-top: 22px; }
+  .cohinh::before { background-size: 620px auto; }
+
+  /* Carousel: bìa ở trên, chữ ở dưới */
+  #carousel { height: 600px; }
+  .trongslide { flex-direction: column-reverse; justify-content: flex-end; gap: 16px; width: auto; height: auto; padding: 24px 24px 0 24px; }
+  .trongslide img { height: 230px; }
+  .chuslide { flex: none; width: 100%; text-align: center; }
+  .chuslide p { margin-bottom: 10px; }
+  .chuslide .tenslide { font-size: 20pt; margin-bottom: 4px; }
+  .chuslide p:not(.tenslide):not(.tacgiaslide) { -webkit-line-clamp: 4; }
+  .chuslide .nut { margin: 4px 0 0 0; }
+  .muiten { top: 140px; width: 48px; }
+  .truoc { left: 8px; }
+  .sau { right: 8px; }
+  .cham { position: relative; }
+  .cham label::after { content: ""; position: absolute; top: -16px; right: -9px; bottom: -16px; left: -9px; }  /* vùng bấm rộng hơn cho ngón tay */
+
+  /* Kệ sách 2 cột */
+  #noidung { margin: 32px auto; }
+  .kesach tr { grid-template-columns: repeat(2, 1fr); }
+  .kesach td { padding: 0 8px 26px 8px; }
+
+  /* Banner quảng cáo: chữ ở trên, 3 bìa ở dưới */
+  .quangcao, #noidung .quangcao { flex-wrap: wrap; justify-content: center; gap: 14px; height: auto; margin: 32px 0; padding: 26px 16px 34px 16px; text-align: center; }
+  .chuqc { flex: 0 0 100%; margin-bottom: 14px; }
+  .tieudeqc { font-size: 20pt; }
+  .quangcao img, #noidung .quangcao img { height: 120px; margin: 0; }
+
+  /* Trang đọc: một cột, theo thứ tự bìa, mục lục, nội dung */
+  #trangdoc { margin: 24px auto; }
+  #trangdoc > tbody > tr { grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
+  .cotgiua { grid-column: 1; grid-row: 3; }
+  .cotphai .dungyen { position: static; }
+  .cottrai { text-align: center; }
+  .cottrai img { width: 190px; margin: 0 auto 16px auto; }
+  .baiviet { padding: 24px 20px 12px 20px; }
+  .mucluc { padding: 18px; text-align: center; }
+  .mucluc li { display: inline-block; margin: 0; }
+  .doctiep { display: none; }        /* cuối bài đã có nút Đọc tiếp */
+  .chuyentrang .nut { margin-right: 6px; }
+
+  /* Khung điểm: điểm ở trên, các thanh sao ở dưới */
+  .khungdanhgia, .khungdanhgia > tbody, .khungdanhgia > tbody > tr, .khungdanhgia > tbody > tr > td { display: block; box-sizing: border-box; width: 100%; }
+  .khungdanhgia .cotdiem { width: 100%; padding: 20px 0 0 0; text-align: center; }
+  .bangsao { width: 100%; margin: 8px 0 0 0; padding: 0 18px 18px 14px; }
+  .bangsao .sao { width: 116px; padding-right: 12px; }
+  .nhanxet { padding: 18px 20px 6px 20px; }
+}

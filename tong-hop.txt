@@ -1,0 +1,105 @@
+TỔNG HỢP CÔNG VIỆC - WEB TIỆM SÁCH NHỎ
+Ngày 23/12/2026
+
+
+1. TRANG WEB HIỆN TẠI
+------------------------------------------------------------
+Mở file web/index.html để xem. Web chỉ chạy bằng HTML và CSS, không dùng JavaScript.
+
+web/index.html        Trang chủ
+web/ (6 trang sách)   Đêm trắng, Bá tước Monte Cristo, Sherlock Holmes,
+                      Tiệm tạp hóa Namiya, Sự im lặng của bầy cừu, Bạch Dạ Hành
+web/style.css         Toàn bộ phần trang trí, dùng chung cho mọi trang
+web/images/           6 ảnh bìa và 1 ảnh động GIF
+moodboard.html        Bảng ý tưởng giao diện, để riêng bên ngoài thư mục web
+
+
+2. TRANG CHỦ GỒM CÓ (từ trên xuống)
+------------------------------------------------------------
+- Tiêu đề và menu, nền là ảnh động GIF nhân vật tai dài đọc sách.
+- Carousel 6 cuốn: tự trượt ngang, mỗi cuốn 5 giây, trượt 1,2 giây.
+  Bấm mũi tên hoặc nút tròn để chọn sách, sau đó carousel vẫn tự chạy tiếp.
+- Kệ sách: 6 cuốn trên một hàng. Khi có hơn 12 cuốn, thêm trang 2 thì mũi tên
+  tự hiện để trượt qua lại, trượt 0,7 giây.
+- Rê chuột vào bìa: bìa nhấc nhẹ, lời mở đầu hiện dần. Nhấn vào để đọc.
+- Banner quảng cáo thử, dẫn tới https://nhanam.vn, 3 bìa sách nhấp nhô.
+- Bấm "Tủ sách" trên menu: trang trượt êm xuống kệ sách trong 1,1 giây.
+
+
+3. TRANG ĐỌC SÁCH GỒM CÓ
+------------------------------------------------------------
+- Cột trái: bìa, thông tin sách, mục lục "Trong bài này" (bấm thì cuộn mượt).
+- Cột phải: nội dung, bảng điểm sao, nhận xét của người giới thiệu sách,
+  banner quảng cáo, nút "Về tủ sách" và "Đọc tiếp".
+
+
+4. MÀU SẮC VÀ CHỮ
+------------------------------------------------------------
+Nền trang                  #f3e3d6
+Nền khung, thẻ tóm tắt     #fbf2ea
+Nền đầu trang, chân trang  #ead2c0
+Màu nhấn (nâu đất)         #82492f
+Chữ chính                  #4a3328
+Chữ phụ                    #6f5244
+Đường viền                 #cfab95
+
+Chữ Times New Roman: tên trang 34pt, tên phần 20pt, nội dung 14pt.
+
+
+5. CÁC BƯỚC ĐÃ LÀM
+------------------------------------------------------------
+ 1. Làm màu sáng hơn, bo tròn các góc, thay bìa vẽ bằng 6 ảnh bìa thật.
+ 2. Xóa các file SVG cũ, làm giao diện sang hơn: chữ và viền mảnh, thêm khoảng trống.
+ 3. Tách moodboard thành file riêng, thêm carousel, thu gọn kệ sách.
+ 4. Đổi sang tông xám tím đen và xanh dương, chỉnh khung vừa với ảnh bìa.
+    (Sau đó web được đổi sang tông màu da, nâu đất như hiện tại.)
+ 5. Làm lại carousel không dùng JavaScript.
+ 6. Thêm 2 ảnh GIF, sau đó bỏ GIF lá mùa thu và đưa GIF đọc sách lên
+    làm nền tiêu đề.
+ 7. Bỏ phần viết đánh giá, thêm banner quảng cáo thử có link.
+    Đã xóa danhgia.js vì web không dùng JavaScript.
+ 8. Gộp 2 thể loại thành một kệ, trải rộng ra hai bên.
+ 9. Kệ sách trượt được tới 24 cuốn, thêm hiệu ứng khi rê chuột.
+10. Đổi mũi tên carousel sang kiểu nhỏ, xóa nút "Tự chạy", carousel luôn tự chạy.
+11. Thêm hiệu ứng trượt êm khi bấm "Tủ sách", chỉnh tốc độ nhanh hơn.
+    (Có làm thử một trang Tủ sách riêng rồi bỏ.)
+12. Xóa các cuốn chép lặp, kệ sách còn đúng 6 cuốn thật.
+13. Làm responsive: máy tính bảng (tối đa 1180px) kệ 3 cột, điện thoại
+    (tối đa 760px) kệ 2 cột, trang đọc xếp thành một cột.
+14. Trang đọc rộng ra thành 3 cột (bìa, nội dung, mục lục), mục lục đứng yên
+    khi cuộn và tô đậm phần đang đọc. Tiêu đề dùng ảnh GIF như trang chủ.
+
+
+6. KIẾN THỨC ĐÃ DÙNG
+------------------------------------------------------------
+Bài 7   HTML và cấu trúc trang web    Khung html, head, body của mọi trang
+Bài 8   Định dạng văn bản             h1, h2, h3, p, strong, em
+Bài 9   Tạo danh sách, bảng           Kệ sách 6 cột, trang đọc 3 cột
+Bài 10  Tạo liên kết                  Mở trang sách, mục lục trong trang, link ngoài
+Bài 11  Chèn tệp đa phương tiện       Ảnh bìa, ảnh động GIF
+Bài 12  Tạo biểu mẫu                  Nút chọn (radio) cho carousel và kệ sách
+Bài 13  Khái niệm, vai trò của CSS    Một file style.css cho mọi trang
+Bài 14  Định dạng văn bản bằng CSS    Kiểu chữ, cỡ chữ, giãn dòng
+Bài 15  Tạo màu cho chữ và nền        Bảng màu ở mục 4
+Bài 16  Định dạng khung               margin, padding, border, border-radius
+Bài 17  Mức ưu tiên của bộ chọn       id, class, :hover, :checked
+Mở rộng Chuyển động bằng CSS          @keyframes, transition, :target
+Mở rộng Giao diện cho điện thoại      @media, thẻ meta viewport
+
+
+7. CẦN XEM LẠI TRƯỚC KHI NỘP
+------------------------------------------------------------
+[x] Tiêu đề mọi trang đã đổi thành "Tiệm sách nhỏ".
+[ ] Banner đang ghi "Quảng cáo thử". Muốn đổi link thì tìm "BANNER QUẢNG CÁO"
+    trong trang chủ và 6 trang sách.
+[ ] Nên ghi nguồn ảnh GIF và ảnh bìa nếu lấy từ trên mạng.
+
+
+8. MUỐN TỰ CHỈNH TỐC ĐỘ (trong web/style.css)
+------------------------------------------------------------
+- Trượt xuống tủ sách: tìm "TRƯỢT ÊM", đổi 1.1s ở cả hai dòng animation.
+- Kệ sách: đổi 0.7s ở dòng .haitrang và .kesach, hai số phải bằng nhau.
+- Rê chuột vào bìa: đổi 0.6s ở phần .the và .tomtat.
+- Carousel: các con số liên quan với nhau, không nên chỉ sửa riêng 30s.
+- Nếu đổi chiều cao tiêu đề hoặc carousel thì phải sửa cả số --cach
+  (máy tính 917px, điện thoại 933px).
